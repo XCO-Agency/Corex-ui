@@ -2,10 +2,8 @@
  * Assets are served first. The worker only runs when nothing in `dist` matches.
  * SPA mode would otherwise rewrite those misses to `index.html` with status 200,
  * so crawlers treat `/sitemap.xml` and other missing files as HTML pages.
- * Real files such as `/robots.txt` never reach the worker.
+ * Real files such as `/robots.txt` and `/sitemap.xml` never reach the worker.
  */
-
-export const ROBOTS_TAG = "noindex, nofollow";
 
 type AssetsBinding = {
   fetch(input: Request): Promise<Response>;
@@ -23,23 +21,12 @@ export function isAssetLikePath(pathname: string): boolean {
   return dot > 0 && dot < segment.length - 1;
 }
 
-export function applyRobotsTag(response: Response): Response {
-  const headers = new Headers(response.headers);
-  headers.set("X-Robots-Tag", ROBOTS_TAG);
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
-}
-
 export function assetMissResponse(): Response {
   return new Response("Not found\n", {
     status: 404,
     headers: {
       "content-type": "text/plain; charset=utf-8",
       "cache-control": "public, max-age=0, must-revalidate",
-      "X-Robots-Tag": ROBOTS_TAG,
     },
   });
 }
@@ -59,12 +46,12 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
   const { pathname } = new URL(request.url);
 
   if (!isAssetLikePath(pathname)) {
-    return applyRobotsTag(await env.ASSETS.fetch(request));
+    return env.ASSETS.fetch(request);
   }
 
   const asset = await env.ASSETS.fetch(request);
   if (asset.status === 404 || isSpaHtmlFallback(pathname, asset)) {
     return assetMissResponse();
   }
-  return applyRobotsTag(asset);
+  return asset;
 }

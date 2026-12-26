@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://corex-ui.xco.agency/sitemap.xml

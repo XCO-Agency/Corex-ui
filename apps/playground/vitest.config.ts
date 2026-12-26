@@ -5,7 +5,11 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     environment: "jsdom",
-    include: ["src/blocks/**/*.test.{ts,tsx}", "worker/**/*.test.ts"],
+    include: [
+      "src/blocks/**/*.test.{ts,tsx}",
+      "worker/**/*.test.ts",
+      "scripts/**/*.test.ts",
+    ],
   },
   esbuild: { jsx: "automatic" },
   resolve: {
