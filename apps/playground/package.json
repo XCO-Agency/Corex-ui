@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build:registry": "node scripts/build-registry.mjs",
-    "build": "node scripts/build-registry.mjs && node scripts/build-editor-props.mjs && vite build",
+    "build": "node scripts/build-registry.mjs && node scripts/build-editor-props.mjs && vite build && node scripts/build-sitemap.mjs",
     "typecheck": "tsc --noEmit",
     "sync:apps-icons": "node scripts/sync-apps-icons.mjs",
     "build:editor-props": "node scripts/build-editor-props.mjs",
