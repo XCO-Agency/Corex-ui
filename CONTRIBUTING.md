@@ -7,7 +7,7 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Report 
 ## Prerequisites
 
 - Node.js 22 (the release workflow and `@changesets/changelog-github` require it; the library itself still declares `engines.node >= 18` at the workspace root)
-- pnpm 10.30.3, pinned in the root `packageManager` field. Enable it with Corepack: `corepack enable`
+- pnpm 10.34.10, pinned in the root `packageManager` field. Enable it with Corepack: `corepack enable`
 
 ## Setup
 
